@@ -27,6 +27,13 @@ limitations under the License.
 #define scap_debug_log(HANDLE, ...) \
 	scap_log_impl(HANDLE->m_log_fn, FALCOSECURITY_LOG_SEV_DEBUG, __VA_ARGS__)
 
+#ifdef __GNUC__
+static inline void scap_log_impl(falcosecurity_log_fn log_fn,
+                                 enum falcosecurity_log_severity sev,
+                                 const char* fmt,
+                                 ...) __attribute__((format(printf, 3, 4)));
+#endif
+
 /**
  * If debug_log_fn has been established in the handle, call that function
  * to log a debug message.

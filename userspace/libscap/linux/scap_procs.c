@@ -1479,8 +1479,9 @@ static int32_t fetch_procfs_procs_files(struct scap_linux_platform* linux_platfo
 			const uint64_t log_elapsed_time_ms = cur_ts_ms - last_log_ts_ms;
 			if(log_elapsed_time_ms >= linux_platform->m_proc_scan_log_interval_ms) {
 				scap_debug_log(linux_platform,
-				               "proc_files_scan: %ld proc in %ld ms, avg=%ld/min=%ld/max=%ld, "
-				               "last pid %ld, num_fds %ld",
+				               "proc_files_scan: %" PRIu64 " proc in %" PRIu64 " ms, avg=%" PRIu64
+				               "/min=%" PRIu64 "/max=%" PRIu64 ", last pid %" PRIu32
+				               ", num_fds %" PRIu64,
 				               num_procs_processed,
 				               total_elapsed_time_ms,
 				               total_elapsed_time_ms / num_procs_processed,
@@ -1516,8 +1517,9 @@ static int32_t fetch_procfs_procs_files(struct scap_linux_platform* linux_platfo
 
 	if(timeout_expired) {
 		scap_debug_log(linux_platform,
-		               "proc_files_scan TIMEOUT (%ld ms): %ld proc in %ld ms, "
-		               "avg=%ld/min=%ld/max=%ld, last pid %ld, num_fds %ld",
+		               "proc_files_scan TIMEOUT (%" PRIu64 " ms): %" PRIu64 " proc in %" PRIu64
+		               " ms, avg=%" PRIu64 "/min=%" PRIu64 "/max=%" PRIu64 ", last pid %" PRIu32
+		               ", num_fds %" PRIu64,
 		               linux_platform->m_proc_scan_timeout_ms,
 		               num_procs_processed,
 		               total_elapsed_time_ms,
@@ -1529,8 +1531,8 @@ static int32_t fetch_procfs_procs_files(struct scap_linux_platform* linux_platfo
 	} else if(linux_platform->m_proc_scan_log_interval_ms != SCAP_PROC_SCAN_LOG_NONE &&
 	          num_procs_processed != 0) {
 		scap_debug_log(linux_platform,
-		               "proc_files_scan DONE: %ld proc in %ld ms, avg=%ld/min=%ld/max=%ld, "
-		               "last pid %ld, num_fds %ld",
+		               "proc_files_scan DONE: %" PRIu64 " proc in %" PRIu64 " ms, avg=%" PRIu64
+		               "/min=%" PRIu64 "/max=%" PRIu64 ", last pid %" PRIu32 ", num_fds %" PRIu64,
 		               num_procs_processed,
 		               total_elapsed_time_ms,
 		               avg_proc_time_ms,
@@ -1702,8 +1704,9 @@ static int32_t _scap_proc_scan_proc_dir_impl(struct scap_linux_platform* linux_p
 				uint64_t log_elapsed_time_ms = cur_ts_ms - last_log_ts_ms;
 				if(log_elapsed_time_ms >= linux_platform->m_proc_scan_log_interval_ms) {
 					scap_debug_log(linux_platform,
-					               "scap_proc_scan: %ld proc in %ld ms, avg=%ld/min=%ld/max=%ld, "
-					               "last pid %ld, num_fds %ld",
+					               "scap_proc_scan: %" PRIu64 " proc in %" PRIu64
+					               " ms, avg=%" PRIu64 "/min=%" PRIu64 "/max=%" PRIu64
+					               ", last pid %" PRIu64 ", num_fds %" PRIu64,
 					               num_procs_processed,
 					               total_elapsed_time_ms,
 					               (total_elapsed_time_ms / (uint64_t)num_procs_processed),
@@ -1731,8 +1734,9 @@ static int32_t _scap_proc_scan_proc_dir_impl(struct scap_linux_platform* linux_p
 
 		if(timeout_expired) {
 			scap_debug_log(linux_platform,
-			               "scap_proc_scan TIMEOUT (%ld ms): %ld proc in %ld ms, "
-			               "avg=%ld/min=%ld/max=%ld, last pid %ld, num_fds %ld",
+			               "scap_proc_scan TIMEOUT (%" PRIu64 " ms): %" PRIu64 " proc in %" PRIu64
+			               " ms, avg=%" PRIu64 "/min=%" PRIu64 "/max=%" PRIu64 ", last pid %" PRIu64
+			               ", num_fds %" PRIu64,
 			               linux_platform->m_proc_scan_timeout_ms,
 			               num_procs_processed,
 			               total_elapsed_time_ms,
@@ -1744,8 +1748,9 @@ static int32_t _scap_proc_scan_proc_dir_impl(struct scap_linux_platform* linux_p
 		} else if((linux_platform->m_proc_scan_log_interval_ms != SCAP_PROC_SCAN_LOG_NONE) &&
 		          (num_procs_processed != 0)) {
 			scap_debug_log(linux_platform,
-			               "scap_proc_scan DONE: %ld proc in %ld ms, avg=%ld/min=%ld/max=%ld, last "
-			               "pid %ld, num_fds %ld",
+			               "scap_proc_scan DONE: %" PRIu64 " proc in %" PRIu64 " ms, avg=%" PRIu64
+			               "/min=%" PRIu64 "/max=%" PRIu64 ", last pid %" PRIu64
+			               ", num_fds %" PRIu64,
 			               num_procs_processed,
 			               total_elapsed_time_ms,
 			               avg_proc_time_ms,
